@@ -5,6 +5,7 @@ tags:
   - 随笔
 categories:
   - 生活
+cover: /images/covers/first-post.jpg
 ---
 
 欢迎来到我的博客！

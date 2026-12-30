@@ -8,6 +8,7 @@ tags:
 categories:
   - 游戏
 description: 鸣潮 3.7 测试服私服（zigrika）游玩教程，包含环境准备、包体获取、资源部署、启动与常见问题排查。
+cover: /images/covers/wuwa-ps-3-7.jpg
 ---
 
 ## 准备工作
