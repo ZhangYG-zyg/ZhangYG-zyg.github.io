@@ -6,6 +6,8 @@ tags:
 categories:
   - 生活
 cover: /images/covers/first-post.jpg
+top_img: /img/banner.svg
+description: 欢迎来到 ZhangYG 的博客！这里记录学习与生活中的想法与实践，使用 Hexo 与 Butterfly 搭建。
 ---
 
 欢迎来到我的博客！

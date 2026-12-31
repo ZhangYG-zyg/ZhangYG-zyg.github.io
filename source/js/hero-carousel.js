@@ -12,11 +12,41 @@
     '/images/hero/hero-7.webp',
     '/images/hero/hero-8.webp',
   ];
-  const INTERVAL = 6000;
+  const INTERVAL = 6500;
+
+  function initHeroCta(header) {
+    const siteInfo = header.querySelector('#site-info');
+    if (!siteInfo || siteInfo.querySelector('.hero-cta-wrap')) return;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'hero-cta-wrap';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'hero-cta-btn';
+    btn.innerHTML = '<span>浏览文章</span><i class="fas fa-arrow-down" aria-hidden="true"></i>';
+    btn.addEventListener('click', () => {
+      const target = document.getElementById('content-inner');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    wrap.appendChild(btn);
+
+    const socialIcons = siteInfo.querySelector('#site_social_icons');
+    if (socialIcons) {
+      siteInfo.insertBefore(wrap, socialIcons);
+    } else {
+      siteInfo.appendChild(wrap);
+    }
+  }
 
   function initHeroCarousel() {
     const header = document.querySelector('#page-header.full_page');
     if (!header || header.querySelector('.hero-carousel') || !HERO_IMAGES.length) return;
+
+    initHeroCta(header);
 
     const carousel = document.createElement('div');
     carousel.className = 'hero-carousel';
@@ -103,9 +133,55 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHeroCarousel);
-  } else {
+  function initThemeToggleButton() {
+    const menus = document.getElementById('menus');
+    if (!menus || document.getElementById('nav-theme-toggle')) return;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'nav-theme-toggle';
+    btn.className = 'site-page nav-theme-toggle';
+
+    function syncIcon() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      btn.setAttribute('aria-label', isDark ? '切换为浅色模式' : '切换为深色模式');
+      btn.setAttribute('title', isDark ? '切换为浅色模式' : '切换为深色模式');
+      btn.innerHTML = isDark
+        ? '<i class="fas fa-sun fa-fw" aria-hidden="true"></i>'
+        : '<i class="fas fa-moon fa-fw" aria-hidden="true"></i>';
+    }
+
+    btn.addEventListener('click', () => {
+      const themeBtn = document.getElementById('darkmode');
+      if (themeBtn) {
+        themeBtn.click();
+      } else {
+        const nextTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', nextTheme);
+      }
+      setTimeout(syncIcon, 0);
+    });
+
+    const toggleMenu = menus.querySelector('#toggle-menu');
+    if (toggleMenu) {
+      menus.insertBefore(btn, toggleMenu);
+    } else {
+      menus.appendChild(btn);
+    }
+
+    syncIcon();
+    const observer = new MutationObserver(syncIcon);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+
+  function init() {
+    initThemeToggleButton();
     initHeroCarousel();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
   }
 })();

@@ -9,34 +9,34 @@
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background-color: #0f1c33;
+  background-color: #0b1426;
 }
 
 .hero-carousel .hero-slide {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-position: center;
+  background-position: center 26%;
   background-size: cover;
   background-repeat: no-repeat;
   opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 1.6s ease;
+  transform: scale(1.03);
+  transition: opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
 .hero-carousel .hero-slide.is-active {
   z-index: 1;
   opacity: 1;
-  animation: hero-carousel-zoom 7s ease-out forwards;
+  animation: hero-carousel-zoom 7.5s ease-out forwards;
 }
 
 @keyframes hero-carousel-zoom {
   from {
-    transform: scale(1.02);
+    transform: scale(1.015);
   }
   to {
-    transform: scale(1.1);
+    transform: scale(1.075);
   }
 }
 
@@ -47,8 +47,11 @@
 }
 
 #page-header.full_page.hero-carousel-ready:before {
-  background-color: rgba(8, 14, 28, 0.32);
-  background-image: linear-gradient(180deg, rgba(6, 12, 24, 0.3) 0%, rgba(6, 12, 24, 0.08) 45%, rgba(6, 12, 24, 0.4) 100%);
+  background-color: rgba(8, 15, 30, 0.22);
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(6, 12, 24, 0.72) 0%, rgba(6, 12, 24, 0.28) 14%, rgba(6, 12, 24, 0) 30%),
+    radial-gradient(ellipse at center, rgba(8, 15, 30, 0.34) 0%, rgba(8, 15, 30, 0.08) 52%, rgba(8, 15, 30, 0.34) 100%),
+    linear-gradient(180deg, rgba(6, 12, 24, 0.56) 0%, rgba(6, 12, 24, 0.1) 24%, rgba(6, 12, 24, 0.16) 62%, rgba(6, 12, 24, 0.62) 100%);
 }
 
 #page-header.full_page > #site-info,
@@ -56,40 +59,165 @@
   z-index: 2;
 }
 
+#page-header.full_page > #site-info {
+  top: 41%;
+  left: 50%;
+  width: min(92%, 780px);
+  padding: 0 20px;
+  transform: translate(-50%, -50%);
+}
+
+#page-header.full_page #site-title {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-shadow: 0 4px 28px rgba(4, 10, 24, 0.55), 0 1px 4px rgba(4, 10, 24, 0.45);
+}
+
+#page-header.full_page #site-subtitle {
+  margin-top: 14px;
+  min-height: 1.7em;
+  color: rgba(241, 245, 255, 0.94);
+  font-weight: 400;
+  font-size: clamp(1rem, 1.75vw, 1.32rem);
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 16px rgba(4, 10, 24, 0.55);
+}
+
+#page-header.full_page #site-subtitle .typed-cursor {
+  opacity: 0.8;
+  margin-left: 2px;
+}
+
+.hero-cta-wrap {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.hero-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 999px;
+  background: rgba(11, 20, 38, 0.38);
+  color: #f8fafc !important;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(4, 10, 24, 0.28);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
+}
+
+.hero-cta-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(29, 95, 167, 0.88);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #ffffff !important;
+}
+
+.hero-cta-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.hero-cta-btn i {
+  font-size: 0.8em;
+  transition: transform 0.25s ease;
+}
+
+.hero-cta-btn:hover i {
+  transform: translateY(2px);
+}
+
+#page-header.full_page #site_social_icons {
+  display: none !important;
+}
+
+#page-header.full_page > #scroll-down {
+  display: none !important;
+}
+
 #page-header.full_page > .hero-carousel-dots {
   position: absolute;
   left: 50%;
-  bottom: 48px;
+  bottom: 28px;
   z-index: 3;
   display: flex;
+  align-items: center;
   gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(8, 15, 30, 0.34);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transform: translateX(-50%);
 }
 
 .hero-carousel-dots .hero-carousel-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.38);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  background: rgba(255, 255, 255, 0.42);
   cursor: pointer;
-  transition: width 0.3s ease, background-color 0.3s ease;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
 }
 
 .hero-carousel-dots .hero-carousel-dot:hover {
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.82);
 }
 
 .hero-carousel-dots .hero-carousel-dot.is-active {
   width: 22px;
-  background: rgba(255, 255, 255, 0.92);
+  background: #ffffff;
 }
 
 .hero-carousel-dots .hero-carousel-dot:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline: 2px solid rgba(255, 255, 255, 0.92);
   outline-offset: 3px;
+}
+
+/* Portrait / mobile framing so character subjects sit cleanly in frame */
+@media screen and (max-width: 768px) {
+  .hero-carousel .hero-slide {
+    background-position: 64% center;
+  }
+
+  #page-header.full_page.hero-carousel-ready:before {
+    background-image:
+      radial-gradient(ellipse at 50% 62%, rgba(6, 12, 24, 0.44) 0%, rgba(6, 12, 24, 0.16) 54%, rgba(6, 12, 24, 0.32) 100%),
+      linear-gradient(180deg, rgba(6, 12, 24, 0.5) 0%, rgba(6, 12, 24, 0.08) 26%, rgba(6, 12, 24, 0.38) 54%, rgba(6, 12, 24, 0.72) 100%);
+  }
+
+  #page-header.full_page > #site-info {
+    top: 56%;
+  }
+
+  .hero-cta-wrap {
+    margin-top: 20px;
+  }
+
+  .hero-cta-btn {
+    padding: 9px 22px;
+    font-size: 0.9rem;
+  }
+
+  #page-header.full_page > .hero-carousel-dots {
+    bottom: 24px;
+    gap: 7px;
+    padding: 6px 10px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -99,10 +227,16 @@
 
   .hero-carousel .hero-slide.is-active {
     animation: none;
-    transform: scale(1.02);
+    transform: scale(1.015);
   }
 
-  .hero-carousel-dots .hero-carousel-dot {
+  #page-header.full_page > #scroll-down .scroll-down-effects {
+    animation: none;
+  }
+
+  .hero-carousel-dots .hero-carousel-dot,
+  .hero-cta-btn,
+  .hero-cta-btn i {
     transition: none;
   }
 }
